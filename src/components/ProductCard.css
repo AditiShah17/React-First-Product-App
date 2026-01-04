@@ -1,0 +1,21 @@
+.Container {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center; 
+      width: 100%; 
+}
+
+.Specification {
+    list-style: none;
+    padding: 0; 
+}
+
+.NotAvailableStatus { 
+    font-size: 14px;
+    color: lightsalmon; 
+}
+.AvailableStatus { 
+    font-size: 14px;
+    color: lightgreen; 
+}
