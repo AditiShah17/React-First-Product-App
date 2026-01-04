@@ -47,7 +47,12 @@ function App() {
     maxPrice: 999,
   });
 
-  function handleFilter(key, value) {}
+  function handleFilter(key, value) {
+    setFilters((prevFilters) => ({
+      ...prevFilters,
+      [key]: value,
+    }));
+  }
 
   function handlePurchase(product) {
     alert(`You cicked on ${product.title} which cost $${product.price}`);
@@ -70,10 +75,12 @@ function App() {
       </ProductList>
 
       <h2>Product which cost up to $500</h2>
-      <ProductFilter filters={filters} />
+      <ProductFilter filters={filters} onFilter={handleFilter} />
 
       {products
-        ?.filter(({ price }) => price < 500)
+        ?.filter(
+          ({ price }) => price >= filters.minPrice && price <= filters.maxPrice
+        )
         .map(({ title, price }) => (
           <Fragment key={title}>
             <hr className="LineDivider" />

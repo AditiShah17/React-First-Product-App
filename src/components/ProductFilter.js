@@ -1,4 +1,4 @@
-export function ProductFilter({ filters }) {
+export function ProductFilter({ filters, onFilter }) {
   return (
     <div>
       Price: $
@@ -7,7 +7,7 @@ export function ProductFilter({ filters }) {
         type="number"
         min={0}
         max={999}
-        onChange={(event) => console.log(event.target.value)}
+        onChange={(event) => onFilter("minPrice", event.target.value)}
       />{" "}
       - $
       <input
@@ -15,7 +15,7 @@ export function ProductFilter({ filters }) {
         type="number"
         min={0}
         max={999}
-        onChange={(event) => console.log(event.target.value)}
+        onChange={(event) => onFilter("maxPrice", event.target.value)}
       />
     </div>
   );
