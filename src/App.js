@@ -43,14 +43,20 @@ function App() {
   ];
 
   const [filters, setFilters] = useState({
-    minPrice: 0,
-    maxPrice: 999,
+    price: {
+      min: 0,
+      max: 999,
+    },
+    other: "Other value",
   });
 
   function handleFilter(key, value) {
     setFilters((prevFilters) => ({
       ...prevFilters,
-      [key]: value,
+      price: {
+        ...prevFilters.price,
+        [key]: value,
+      },
     }));
   }
 
@@ -79,7 +85,8 @@ function App() {
 
       {products
         ?.filter(
-          ({ price }) => price >= filters.minPrice && price <= filters.maxPrice
+          ({ price }) =>
+            price >= filters.price.min && price <= filters.price.max
         )
         .map(({ title, price }) => (
           <Fragment key={title}>
