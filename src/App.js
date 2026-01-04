@@ -8,6 +8,7 @@ import { useState } from "react";
 function App() {
   const products = [
     {
+      id: 1,
       imgSrc: "images/iphone15pro.png",
       title: "iPhone 15Pro",
       specification: [
@@ -19,6 +20,7 @@ function App() {
       price: 999,
     },
     {
+      id: 2,
       imgSrc: "images/airpods.png",
       title: "AirPods Pro",
       specification: [
@@ -30,6 +32,7 @@ function App() {
       price: 249,
     },
     {
+      id: 3,
       imgSrc: "images/apple-watch.png",
       title: "Apple Watch 9",
       specification: [
@@ -50,6 +53,8 @@ function App() {
     other: "Other value",
   });
 
+  const [favorites, setFavorites] = useState([]);
+
   function handleFilter(key, value) {
     setFilters((prevFilters) => ({
       ...prevFilters,
@@ -64,6 +69,16 @@ function App() {
     alert(`You cicked on ${product.title} which cost $${product.price}`);
   }
 
+  function handleFavorites(productId) {
+    if (favorites.includes(productId)) {
+      setFavorites((prevFavorites) =>
+        prevFavorites.filter((id) => id !== productId)
+      );
+    } else {
+      setFavorites((prevFavorites) => [...prevFavorites, productId]);
+    }
+  }
+
   return (
     <div className="App">
       <ProductList>
@@ -74,7 +89,9 @@ function App() {
             <ProductCard
               key={product.title}
               product={product}
+              isFavorite={favorites.includes(product.id)}
               onPurchase={handlePurchase}
+              onFavorite={handleFavorites}
             />
           )
         )}

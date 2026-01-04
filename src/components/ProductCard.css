@@ -1,21 +1,36 @@
 .Container {
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center; 
-      width: 100%; 
+  position: relative;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  width: 100%;
+}
+.Favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+
+  &:hover {
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+  }
 }
 
 .Specification {
-    list-style: none;
-    padding: 0; 
+  list-style: none;
+  padding: 0;
 }
 
-.NotAvailableStatus { 
-    font-size: 14px;
-    color: lightsalmon; 
+.NotAvailableStatus {
+  font-size: 14px;
+  color: lightsalmon;
 }
-.AvailableStatus { 
-    font-size: 14px;
-    color: lightgreen; 
+.AvailableStatus {
+  font-size: 14px;
+  color: lightgreen;
 }

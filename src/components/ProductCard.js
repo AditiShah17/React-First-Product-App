@@ -1,7 +1,13 @@
 import { useState } from "react";
 import "./ProductCard.css";
 
-export function ProductCard({ product, background = "slategray", onPurchase }) {
+export function ProductCard({
+  product,
+  background = "slategray",
+  onPurchase,
+  onFavorite,
+  isFavorite,
+}) {
   //...restProps - use Rest parameter feature which pack all node destructed variable into object or array
   const [stockCount, setStockCount] = useState(product.stockCount);
   const [showMore, setShowMore] = useState(false);
@@ -14,9 +20,12 @@ export function ProductCard({ product, background = "slategray", onPurchase }) {
   function handleTwoClick() {
     setStockCount((prevStockCount) => prevStockCount - 2);
   }
-
+  // {isFavorite ? "❤️" :
   return (
     <article className="Container" style={{ background }}>
+      <button className="Favorite" onClick={() => onFavorite(product.id)}>
+        {isFavorite ? "❤️" : "🤍"}
+      </button>
       <h2>{product.title}</h2>
       <img src={product.imgSrc} alt={product.title} width={128} height={128} />
 
