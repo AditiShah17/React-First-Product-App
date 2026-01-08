@@ -9,18 +9,17 @@ export function ProductCard({
   isFavorite,
 }) {
   //...restProps - use Rest parameter feature which pack all node destructed variable into object or array
-  const [stockCount, setStockCount] = useState(product.stockCount);
+
   const [showMore, setShowMore] = useState(false);
 
   function handleClick() {
-    setStockCount((prevStockCount) => prevStockCount - 1);
-    onPurchase(product);
+    onPurchase(product.id, product.stockCount - 1);
   }
 
   function handleTwoClick() {
-    setStockCount((prevStockCount) => prevStockCount - 2);
+    onPurchase(product.id, product.stockCount - 2);
   }
-  // {isFavorite ? "❤️" :
+
   return (
     <article className="Container" style={{ background }}>
       <button className="Favorite" onClick={() => onFavorite(product.id)}>
@@ -41,14 +40,16 @@ export function ProductCard({
           ))}
         </ul>
       )}
-      <Status stockCount={stockCount} />
-      {stockCount > 0 && ( //if and then condition
+      <Status stockCount={product.stockCount} />
+      {product.stockCount > 0 && ( //if and then condition
         <>
           <p>Price: ${product.price}</p>
           <button onClick={handleClick}>Buy Now</button>
         </>
       )}
-      {stockCount > 2 && <button onClick={handleTwoClick}>Buy 2</button>}
+      {product.stockCount > 2 && (
+        <button onClick={handleTwoClick}>Buy 2</button>
+      )}
     </article>
   );
 }
